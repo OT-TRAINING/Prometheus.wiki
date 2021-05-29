@@ -191,4 +191,4 @@ systemctl enable alertmanager
 systemctl status alertmanager
 ```
 
-And alert will get triggered.
+And alert will get triggered. Want to check more and try your own [alerts](https://awesome-prometheus-alerts.grep.to/rules.html)
