@@ -107,7 +107,7 @@ Now, let's create our 1st alert, go to ``/etc/prometheus/prometheus_rules.yml``
   - name: alert.rules
     rules:
       - alert: HostOutOfMemory
-        expr: node_memory_MemAvailable / node_memory_MemTotal * 100 < 65
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100 < 65
         for: 1m
         labels:
           severity: warning
