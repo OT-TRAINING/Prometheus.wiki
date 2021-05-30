@@ -155,8 +155,7 @@ vi /etc/prometheus/prometheus.yml
 ```shell
 - job_name: 'mysqld_exporter'
     static_configs:
-      - targets:
-          - <mysql_ip>:9104
+      - targets: ['localhost:9104']
 ```
 
 After this restart the prometheus service.
