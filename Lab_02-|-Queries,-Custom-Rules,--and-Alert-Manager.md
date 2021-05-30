@@ -27,9 +27,9 @@ Time series queries can quickly become quite complicated to remember and type us
 
 Example query
 
-* ``node_memory_MemFree``
+* ``node_memory_MemFree_bytes``
 
-* ``node_memory_MemFree / node_memory_MemTotal``
+* ``node_memory_MemFree_bytes / node_memory_MemTotal_bytes``
 
 * ``100 - (100 * node_memory_MemFree / node_memory_MemTotal)``
 
@@ -47,17 +47,22 @@ groups:
   - name: custom_rules
     rules:
       - record: node_memory_MemFree_percent
-        expr: 100 - (100 * node_memory_MemFree / node_memory_MemTotal)
+        expr: 100 - (100 * node_memory_MemFree_bytes / node_memory_MemTotal_bytes)
 ```
 
 Save it and we can now verify the syntax is ok. Prometheus now comes with a tool called Promtool which you can use to check your rules files and other things. We will check our rules file is ok.
 
-``/usr/local/bin/promtool check rules prometheus_rules.yml``
+```shell
+/usr/local/bin/promtool check rules prometheus_rules.yml
+```
 
 The response should contain SUCCESS otherwise there was a problem with your prometheus_rules.yml file.
 
 Now lets add the prometheus_rules.yml reference to the prometheus.yml rule_files section.
 
+```shell
+vi /etc/prometheus/prometheus.yml
+```
 ```
 # Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
 rule_files:
@@ -80,10 +85,10 @@ groups:
   - name: custom_rules
     rules:
       - record: node_memory_MemFree_percent
-        expr: 100 - (100 * node_memory_MemFree / node_memory_MemTotal)
+        expr: 100 - (100 * node_memory_MemFree_bytes / node_memory_MemTotal_bytes)
 
       - record: node_filesystem_free_percent
-        expr: 100 * node_filesystem_free{mountpoint="/"} / node_filesystem_size{mountpoint="/"}
+        expr: 100 * node_filesystem_free_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}
 
 ```
 
