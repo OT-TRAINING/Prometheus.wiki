@@ -16,24 +16,23 @@ In this section of Lab we'll be starting  with :
 
 ### Installing Prometheus Server
 
-First, create a new directory to store all the files you download in this tutorial and move to it.
 
 ```shell
- mkdir ~/Prometheus
-
- cd ~/Prometheus
+ cd /etc/
 ```
 Use wget to download the latest build of the Prometheus server and time-series database from GitHub and Use tar to extract prometheus-2.2.1.linux-amd64.tar.gz:
 
 ```shell
 wget https://github.com/prometheus/prometheus/releases/download/v2.2.1/prometheus-2.2.1.linux-amd64.tar.gz
-tar -xvzf ~/Prometheus/prometheus-2.2.1.linux-amd64.tar.gz
+tar -xvzf prometheus-2.2.1.linux-amd64.tar.gz
+rm -rf prometheus-2.2.1.linux-amd64.tar.gz
+mv prometheus-2.2.1.linux-amd64/ prometheus
 ```
 ### Create configuration and data directories for Prometheus
-Prometheus needs a directory to store its data and configuration files. We will create /var/lib/prometheus for data and /etc/prometheus for configuration files.
+Prometheus needs a directory to store its data. We will create /var/lib/prometheus
 
 ```shell
-mkdir -p /etc/prometheus/{rules,rules.d,files_sd}  /var/lib/prometheus
+mkdir /var/lib/prometheus
 ```
 ### Copy Prometheus binary files to a directory in your $PATH
 Preferred directory to put third party binaries on Linux is  /usr/local/bin/ since it is in $PATH by default and it doesn't interfere with system binaries.
@@ -42,11 +41,6 @@ Preferred directory to put third party binaries on Linux is  /usr/local/bin/ sin
 cp prometheus promtool /usr/local/bin/
 ```
 
-### Copy consoles and console_libraries to configuration files directory
-Console files and libraries need to be placed under  /etc/prometheus/ directory.
-```shell
-cp -r consoles/ console_libraries/ /etc/prometheus/
-```
 Verify the installation by typing in the following command:
 
 ```shell
@@ -68,7 +62,7 @@ The ownership of Prometheus files and data should be its user and group.
 ### Create systemd unit file:
 We need to create a Service unit file for managing Prometheus service. We will put the file under /etc/systemd/system directory. The name of the file has to end with .service 
 
-$  cat /etc/systemd/system/prometheus.service
+$  vi /etc/systemd/system/prometheus.service
 ```bash
 [Unit]
 Description=Prometheus systemd service unit
@@ -97,8 +91,10 @@ WantedBy=multi-user.target
 ### Start and enable Prometheus service
 Start and enable Prometheus service to start on boot.
 ```shell
- systemctl start prometheus
- systemctl enable prometheus
+systemctl daemon-reload
+systemctl start prometheus
+systemctl enable prometheus
+systemctl status prometheus
 ```
 
 Once it starts, use a browser to view Prometheus web interface, which is available at http://your_server_ip:9090
