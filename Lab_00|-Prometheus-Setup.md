@@ -99,3 +99,4 @@ systemctl status prometheus
 
 Once it starts, use a browser to view Prometheus web interface, which is available at http://your_server_ip:9090
 
+<img src="https://github.com/OT-TRAINING/Prometheus/blob/main/1.png">
