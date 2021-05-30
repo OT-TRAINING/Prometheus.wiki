@@ -187,7 +187,7 @@ ExecStart=/usr/local/bin/alertmanager \
 WantedBy=multi-user.target
 ```
 
-Now, start and check the service at 9093 port
+Now, start and check the service at 9093 port and prometheus service as well
 
 ```shell
 systemctl daemon-reload
@@ -195,5 +195,7 @@ systemctl start alertmanager
 systemctl enable alertmanager
 systemctl status alertmanager
 ```
-
+```shell
+systemctl restart prometheus
+```
 And alert will get triggered. Want to check more and try your own [alerts](https://awesome-prometheus-alerts.grep.to/rules.html)
