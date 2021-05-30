@@ -78,6 +78,8 @@ sudo systemctl restart prometheus
 sudo systemctl status prometheus
 ```
 
+<img src="https://github.com/OT-TRAINING/Prometheus/blob/main/6.png">
+
 ### Example 2
 
 ```shell
@@ -91,6 +93,9 @@ groups:
         expr: 100 * node_filesystem_free_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}
 
 ```
+
+<img src="https://github.com/OT-TRAINING/Prometheus/blob/main/7.png">
+
 
 And then follow the same steps as above.
 
@@ -199,3 +204,6 @@ systemctl status alertmanager
 systemctl restart prometheus
 ```
 And alert will get triggered. Want to check more and try your own [alerts](https://awesome-prometheus-alerts.grep.to/rules.html)
+
+
+<img src="https://github.com/OT-TRAINING/Prometheus/blob/main/8.png">
