@@ -83,6 +83,12 @@ sudo systemctl status prometheus
 ```
 <p> 9090 is Prometheus itself. Prometheus exposes information related to its internal metrics and performance and allows it to monitor itself.9100 is the Node Exporter Prometheus process. This exposes information about the Node, such as disk space, memory and CPU usage. Prometheus uses the configuration to scrape the targets, collect and store the metrics before making them available via API that allows dashboards, graphing and alerting. </p>
 
+<img src="https://github.com/OT-TRAINING/Prometheus/blob/main/2.png">
+
+<img src="https://github.com/OT-TRAINING/Prometheus/blob/main/3.png">
+
+
+
 # Installing Sql Exporter
 
 I am assuming that you have already setup MySQL Server. We can install multiple exporter's, check this [Exporters](https://prometheus.io/download/)
@@ -164,5 +170,11 @@ After this restart the prometheus service.
 sudo systemctl restart prometheus
 sudo systemctl status prometheus
 ```
+
+<img src="https://github.com/OT-TRAINING/Prometheus/blob/main/4.png">
+
+<img src="https://github.com/OT-TRAINING/Prometheus/blob/main/5.png">
+
+
 
 
