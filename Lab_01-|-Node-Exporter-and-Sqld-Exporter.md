@@ -91,7 +91,7 @@ sudo systemctl status prometheus
 
 # Installing Sql Exporter
 
-I am assuming that you have already setup MySQL Server. We can install multiple exporter's, check this [Exporters](https://prometheus.io/download/)
+I am assuming that you have already setup [MySQL Server](https://docs.rackspace.com/support/how-to/install-mysql-server-on-the-ubuntu-operating-system/). We can install multiple exporter's, check this [Exporters](https://prometheus.io/download/)
 
 ```shell
 cd /etc/
@@ -150,7 +150,7 @@ sudo systemctl enable mysqld_exporter
 sudo systemctl status mysqld_exporter
 ```
 
-If you go and visit the http://localhost.com:9104/metrics, you will be able to see them.
+If you go and visit the http://localhost:9104/metrics, you will be able to see them.
 
 For scrapping metrics from mysqld_exporter in Prometheus we have to make some configuration changes in Prometheus, the changes are not fancy, we just have to add another job for mysqld_exporter, like this:-
 
